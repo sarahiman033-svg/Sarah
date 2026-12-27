@@ -1,0 +1,1218 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tut vs Perosak: Pertahankan Pokok Induk!</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #1B3312;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  }
+
+  .stage {
+    position: relative;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    background-color: #2E521C;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+  }
+
+  .hidden { display: none !important; }
+
+  /* ==================== 1. MENU UTAMA (#start-screen) ==================== */
+  #start-screen {
+    background-image: url('https://github.com/sarahiman033-svg/Sarah/blob/main/Gemini_Generated_Image_31ffc45fd8e27c78.jpeg?raw=true');
+    background-size: contain;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 3.8%;
+  }
+
+  .menu-layer {
+    position: relative;
+    width: 62%;
+    max-width: 780px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65vw;
+    z-index: 30;
+    pointer-events: auto;
+  }
+
+  .team-box {
+    position: relative;
+    width: 100%;
+    background: linear-gradient(180deg, rgba(156,106,62,0.96) 0%, rgba(110,68,35,0.96) 100%);
+    border: 2.5px solid #3D230E;
+    border-radius: 14px;
+    padding: 1.5% 1.2% 1.0%;
+    box-shadow: 0 4px 0 #3D230E, 0 8px 16px rgba(0,0,0,0.4);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5%;
+  }
+
+  .team-header {
+    position: absolute;
+    top: -1.1vw;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #A97748 0%, #7A4E27 100%);
+    border: 2.5px solid #3D230E;
+    border-radius: 99px;
+    padding: 0.15vw 1.6vw;
+    color: #FFF8E1;
+    font-size: clamp(8px, 0.9vw, 13px);
+    font-weight: 900;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .team-btn {
+    flex: 1 1 11%;
+    min-width: 58px;
+    border: 2px solid #2C1909;
+    border-radius: 8px;
+    padding: 0.4vw 0.25vw;
+    font-size: clamp(7px, 0.72vw, 10.5px);
+    font-weight: 900;
+    color: #FFFDF7;
+    text-shadow: 0 1px 1px rgba(0,0,0,0.65);
+    cursor: pointer;
+    box-shadow: 0 2px 0 #2C1909;
+    transition: transform 0.12s;
+    pointer-events: auto;
+  }
+
+  .team-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+  .team-btn.active {
+    border-color: #FFE047;
+    box-shadow: 0 0 0 2px #FFE047, 0 0 12px rgba(255, 224, 71, 0.9);
+    transform: translateY(-2px) scale(1.05);
+  }
+
+  .t1 { background: linear-gradient(180deg, #8D6E63, #5D4037); }
+  .t2 { background: linear-gradient(180deg, #7B5E2E, #543D19); }
+  .t3 { background: linear-gradient(180deg, #66BB6A, #2E7D32); }
+  .t4 { background: linear-gradient(180deg, #FBC02D, #C49000); color: #3A2200; text-shadow: none; }
+  .t5 { background: linear-gradient(180deg, #558B2F, #33691E); }
+  .t6 { background: linear-gradient(180deg, #E53935, #B71C1C); }
+  .ta { background: linear-gradient(180deg, #E68A3E, #B85D19); }
+  .tb { background: linear-gradient(180deg, #29B6F6, #0277BD); }
+
+  .mode-row {
+    width: 96%;
+    display: flex;
+    gap: 1.8%;
+  }
+
+  .mode-btn {
+    flex: 1;
+    border-radius: 13px;
+    padding: 0.9% 1.2%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55vw;
+    color: #FFFDF7;
+    text-align: left;
+    transition: transform 0.12s;
+    pointer-events: auto;
+  }
+
+  .mode-btn:hover { transform: translateY(-2px) scale(1.02); }
+  .mode-ico { font-size: clamp(14px, 1.85vw, 24px); pointer-events: none; }
+  .mode-text { pointer-events: none; }
+  .mode-text strong { display: block; font-size: clamp(9.5px, 1.2vw, 16.5px); font-weight: 900; }
+  .mode-text span { display: block; font-size: clamp(6.5px, 0.72vw, 10.5px); font-weight: 700; }
+
+  .mode-santai { background: linear-gradient(180deg, #7CB342, #388E3C); border: 2.5px solid #1B5E20; box-shadow: 0 4px 0 #1B5E20; }
+  .mode-cabaran { background: linear-gradient(180deg, #F4511E, #BF360C); border: 2.5px solid #5D1904; box-shadow: 0 4px 0 #5D1904; }
+  .mode-kuiz { background: linear-gradient(180deg, #29B6F6, #0277BD); border: 2.5px solid #01436B; box-shadow: 0 4px 0 #01436B; }
+
+  .sub-row { display: flex; gap: 1.2vw; }
+  .gold-btn {
+    background: linear-gradient(180deg, #FFE082, #C78A28);
+    border: 2.5px solid #4E3219;
+    border-radius: 10px;
+    padding: 0.38vw 1.35vw;
+    color: #3B220A;
+    font-size: clamp(8.5px, 0.92vw, 13px);
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #4E3219;
+    pointer-events: auto;
+  }
+
+  .footer-bar {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #7A4E27, #4E3016);
+    border: 2.5px solid #301B09;
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+    padding: 0.3% 2.2%;
+    color: #FFF3D1;
+    font-size: clamp(7px, 0.78vw, 11px);
+    font-weight: 800;
+    white-space: nowrap;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  /* ==================== 2. MEDAN PERMAINAN (#game-screen) ==================== */
+  #game-screen {
+    background-image: url('https://github.com/sarahiman033-svg/Sarah/blob/main/Gemini_Generated_Image_338adf421c5e2752.jpeg?raw=true');
+    background-size: 100% 100%;
+  }
+
+  #hud-bar {
+    position: absolute;
+    top: 2%;
+    left: 26%;
+    right: 2%;
+    height: 15.5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1%;
+    z-index: 50;
+  }
+
+  .hud-wood {
+    background: linear-gradient(180deg, #9C6A3E, #6E4423);
+    border: 3px solid #3D230E;
+    border-radius: 14px;
+    padding: 0.4% 1%;
+    height: 92%;
+    display: flex;
+    align-items: center;
+    gap: 0.45vw;
+    box-shadow: 0 4px 0 #3D230E, 0 8px 16px rgba(0,0,0,0.35);
+  }
+
+  .sun-counter {
+    background: linear-gradient(180deg, #FFF3C4, #FDE08D);
+    border: 2.5px solid #8A5A20;
+    border-radius: 10px;
+    padding: 0.3vw 0.7vw;
+    font-size: clamp(12px, 1.5vw, 22px);
+    font-weight: 900;
+    color: #4E2D0C;
+    display: flex;
+    align-items: center;
+    gap: 0.25vw;
+  }
+
+  .card {
+    height: 90%;
+    width: clamp(46px, 5.2vw, 70px);
+    background: linear-gradient(180deg, #FFFDF5, #E8F5D8);
+    border: 2.5px solid #6E4A26;
+    border-radius: 9px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px;
+    cursor: pointer;
+    transition: transform 0.12s;
+  }
+
+  .card.active {
+    border-color: #FFE047;
+    box-shadow: 0 0 0 2.5px #FF9800, 0 0 12px rgba(255,224,71,0.9);
+    transform: translateY(-2px) scale(1.05);
+  }
+
+  .card.locked { opacity: 0.55; filter: grayscale(0.4); }
+  .card img { width: 88%; height: 60%; object-fit: contain; }
+  .card .c-name { font-size: clamp(6px, 0.55vw, 8px); font-weight: 900; color: #2E4A16; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; text-align: center; }
+  .card .c-cost { font-size: clamp(7px, 0.72vw, 10px); font-weight: 900; background: #FFE082; border-radius: 5px; padding: 0 4px; color: #4E2D0C; }
+
+  .hud-btn {
+    background: linear-gradient(180deg, #B07D4F, #754A26);
+    border: 2.5px solid #3D230E;
+    border-radius: 10px;
+    color: #FFF8E7;
+    font-weight: 900;
+    font-size: clamp(8px, 0.8vw, 11.5px);
+    padding: 0.4vw 0.65vw;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .hud-btn.active { background: linear-gradient(180deg, #FF7043, #D84315); border-color: #FFE047; }
+
+  .wave-box {
+    color: #FFF8E1;
+    font-size: clamp(8.5px, 0.92vw, 13px);
+    font-weight: 900;
+    text-align: right;
+    text-shadow: 0 1px 0 #3D230E;
+    line-height: 1.25;
+  }
+
+  /* 5 Alat Cantas Kecemasan - Dilaras tepat di sebelah kiri petak rumput */
+  #mower-lane {
+    position: absolute;
+    left: 29.2%;
+    top: 23.0%;
+    width: 7.0%;
+    height: 69.5%;
+    display: flex;
+    flex-direction: column;
+    z-index: 20;
+    pointer-events: none;
+  }
+
+  .mower-slot {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mower-img {
+    position: absolute;
+    left: 4%;
+    width: 88%;
+    height: 82%;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 5px rgba(0,0,0,0.4));
+    transition: left 1.15s cubic-bezier(.25,.75,.45,1);
+  }
+
+  /* Grid 5 Baris x 9 Lajur - Dilaras tepat di atas kotak rumput */
+  #lawn-grid {
+    position: absolute;
+    left: 36.2%;
+    top: 23.0%;
+    width: 59.5%;
+    height: 69.5%;
+    display: grid;
+    grid-template-rows: repeat(5, 1fr);
+    grid-template-columns: repeat(9, 1fr);
+    z-index: 15;
+  }
+
+  .grid-cell {
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 5%;
+  }
+
+  .grid-cell:hover {
+    background-color: rgba(255, 245, 157, 0.2);
+    box-shadow: inset 0 0 0 2px rgba(255, 245, 157, 0.7);
+  }
+
+  .plant-entity {
+    position: relative;
+    width: 86%;
+    height: 90%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    transform-origin: bottom center;
+    animation: plantBob 2.4s ease-in-out infinite;
+    filter: drop-shadow(0 5px 4px rgba(0,0,0,0.38));
+    pointer-events: none;
+  }
+
+  .plant-entity img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom center;
+  }
+
+  #entities-layer {
+    position: absolute;
+    left: 36.2%;
+    top: 23.0%;
+    width: 59.5%;
+    height: 69.5%;
+    pointer-events: none;
+    z-index: 25;
+  }
+
+  .pest-entity {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    transform-origin: bottom center;
+    filter: drop-shadow(0 6px 5px rgba(0,0,0,0.42));
+    animation: pestWalk 0.65s ease-in-out infinite;
+  }
+
+  .pest-entity img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom center;
+  }
+
+  .pest-entity.hit { filter: brightness(2) drop-shadow(0 0 8px #FFE082); }
+
+  .hp-bar {
+    position: absolute;
+    top: -6px;
+    left: 14%;
+    right: 14%;
+    height: 6px;
+    background: rgba(0,0,0,0.7);
+    border: 1px solid #fff;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .hp-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #FF3D00, #FF9100); }
+
+  .proj {
+    position: absolute;
+    width: 2.2%;
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 28;
+  }
+  .proj.soil { background: radial-gradient(circle at 35% 30%, #9E6B43, #5C3A21 75%); border: 2px solid #3D2412; }
+  .proj.hormone { background: radial-gradient(circle at 35% 30%, #FFFDE7, #FFD600 55%, #FF8F00); border: 2px solid #fff; box-shadow: 0 0 10px #FFD600; }
+
+  .sun-orb {
+    position: absolute;
+    width: 4.5%;
+    aspect-ratio: 1/1;
+    background: radial-gradient(circle, #FFFDE7 20%, #FFE047 60%, #F57F17 100%);
+    border: 2.5px solid #E65100;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(14px, 1.8vw, 24px);
+    cursor: pointer;
+    z-index: 40;
+    box-shadow: 0 0 14px rgba(255,214,0,0.9);
+    transform: translate(-50%, -50%);
+    animation: orbPulse 1.3s ease-in-out infinite;
+  }
+
+  @keyframes plantBob { 0%,100%{transform:scaleY(1)} 50%{transform:scaleY(1.045) translateY(-2px)} }
+  @keyframes pestWalk { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px) rotate(-2deg)} }
+  @keyframes orbPulse { 0%,100%{transform:translate(-50%,-50%) scale(1)} 50%{transform:translate(-50%,-50%) scale(1.12)} }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 28, 10, 0.72);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: linear-gradient(180deg, #FFFDF5, #E8F5D4);
+    border: 5px solid #7A4E27;
+    border-radius: 20px;
+    padding: 20px 24px;
+    max-width: 520px;
+    width: 100%;
+    color: #2E1C0E;
+    text-align: center;
+    box-shadow: 0 10px 0 #3D230E;
+  }
+  .modal-card h2 { color: #1B5E20; margin-bottom: 10px; }
+  .modal-card p { font-size: 14px; line-height: 1.5; margin-bottom: 14px; }
+
+  /* Gaya Soalan Kuiz */
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .quiz-opt-btn {
+    background: #FFFFFF;
+    border: 2.5px solid #7A4E27;
+    border-radius: 10px;
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 700;
+    color: #2E1C0E;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.15s;
+  }
+  .quiz-opt-btn:hover { background: #FFF8E1; transform: scale(1.01); }
+  .quiz-opt-btn.correct { background: #C8E6C9; border-color: #2E7D32; color: #1B5E20; }
+  .quiz-opt-btn.wrong { background: #FFCDD2; border-color: #C62828; color: #B71C1C; }
+  #quiz-feedback { font-size: 13.5px; font-weight: 800; min-height: 20px; margin-bottom: 10px; }
+
+  /* Gaya Papan Ranking */
+  .rank-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 14px;
+    font-size: 14px;
+  }
+  .rank-table th, .rank-table td {
+    border: 1.5px solid #C8B094;
+    padding: 7px 10px;
+    text-align: center;
+  }
+  .rank-table th {
+    background: #7A4E27;
+    color: #FFF8E1;
+  }
+  .rank-table tr:nth-child(even) { background: #F1F8E9; }
+</style>
+</head>
+<body>
+
+<!-- ==================== SKRIN 1: MENU UTAMA ==================== -->
+<section id="start-screen" class="stage">
+  <div class="menu-layer">
+    <div class="team-box">
+      <div class="team-header">👥 PILIH PASUKAN:</div>
+      <button type="button" class="team-btn t1 active" data-team="🌳 Kump. 1">🌳 Kump. 1</button>
+      <button type="button" class="team-btn t2" data-team="🌱 Kump. 2">🌱 Kump. 2</button>
+      <button type="button" class="team-btn t3" data-team="🍃 Kump. 3">🍃 Kump. 3</button>
+      <button type="button" class="team-btn t4" data-team="🌻 Kump. 4">🌻 Kump. 4</button>
+      <button type="button" class="team-btn t5" data-team="🌿 Kump. 5">🌿 Kump. 5</button>
+      <button type="button" class="team-btn t6" data-team="🍎 Kump. 6">🍎 Kump. 6</button>
+      <button type="button" class="team-btn ta" data-team="Pasukan A">Pasukan A</button>
+      <button type="button" class="team-btn tb" data-team="Pasukan B">Pasukan B</button>
+    </div>
+
+    <div class="mode-row">
+      <button type="button" class="mode-btn mode-santai" data-mode="santai">
+        <span class="mode-ico">🌱</span>
+        <div class="mode-text"><strong>MOD SANTAI</strong><span>Musuh Perlahan &amp; Mudah</span></div>
+      </button>
+      <button type="button" class="mode-btn mode-cabaran" data-mode="cabaran">
+        <span class="mode-ico">🔥</span>
+        <div class="mode-text"><strong>MOD CABARAN</strong><span>Sengit &amp; Mencabar</span></div>
+      </button>
+      <button type="button" class="mode-btn mode-kuiz" data-mode="kuiz">
+        <span class="mode-ico">📝</span>
+        <div class="mode-text"><strong>LATIHAN KUIZ</strong><span>Ulang Kaji Pantas</span></div>
+      </button>
+    </div>
+
+    <div class="sub-row">
+      <button type="button" class="gold-btn" id="btn-open-panduan">⏱️ PANDUAN 10 SAAT</button>
+      <button type="button" class="gold-btn" id="btn-open-nota">📖 NOTA POKET</button>
+    </div>
+  </div>
+  <div class="footer-bar">🎯 4 Misi Pembelajaran Tut • Tiada maklumat peribadi • Tekan mana-mana mod untuk mula!</div>
+</section>
+
+<!-- ==================== SKRIN 2: MEDAN PERMAINAN ==================== -->
+<section id="game-screen" class="stage hidden">
+  <header id="hud-bar">
+    <div class="hud-wood">
+      <div class="sun-counter">☀️ <span id="sun-val">225</span></div>
+      <div id="cards-bar" style="display:flex;gap:0.35vw;height:100%;align-items:center;"></div>
+      <button type="button" class="hud-btn" id="shovel-btn">🪓 Cangkul</button>
+    </div>
+    <div class="hud-wood">
+      <div class="wave-box">
+        <span id="team-label">🌳 Kump. 1</span> • <span id="wave-label">GELOMBANG 1/2</span><br>
+        MARKAH: <span id="score-val">0</span>
+      </div>
+      <button type="button" class="hud-btn" id="btn-open-ranking">🏆 Ranking</button>
+      <button type="button" class="hud-btn" id="sound-btn">🔊 Bunyi</button>
+      <button type="button" class="hud-btn" id="btn-back-menu">Menu</button>
+    </div>
+  </header>
+
+  <div id="mower-lane"></div>
+  <div id="lawn-grid"></div>
+  <div id="entities-layer"></div>
+</section>
+
+<!-- MODAL PANDUAN -->
+<div class="modal-backdrop" id="modal-panduan">
+  <div class="modal-card">
+    <h2>⏱️ Panduan 10 Saat</h2>
+    <p>1. Pilih pasukan dan mod permainan.<br>2. Klik kad tumbuhan di bar atas, kemudian klik petak kosong pada rumput.<br>3. Kutip bola matahari (+25) untuk menanam lebih banyak pertahanan.<br>4. Halang Ulat, Kumbang &amp; Bos daripada sampai ke Pokok Induk!</p>
+    <button type="button" class="gold-btn" data-close="modal-panduan">Tutup</button>
+  </div>
+</div>
+
+<!-- MODAL NOTA POKET -->
+<div class="modal-backdrop" id="modal-nota">
+  <div class="modal-card">
+    <h2>📖 Nota Poket: Pembiakan Secara Tut</h2>
+    <p style="text-align:left;">
+      • <strong>5 Kaedah Aseks:</strong> Keratan batang, keratan daun, tut, cantuman, kultur tisu.<br>
+      • <strong>Nisbah Medium:</strong> 1 tanah loam : 1 bahan organik + sedikit air (bebola ~5 cm).<br>
+      • <strong>Kelaran:</strong> Dahan ~1 cm (sebesar pensil), jarak 2.5–5 cm, kikis kambium, sapu hormon pengakaran di bahagian atas.<br>
+      • <strong>Tempoh Berakar:</strong> 1–3 bulan.<br>
+      • <strong>Formula Kejayaan:</strong> (Berjaya ÷ Jumlah Dibuat) × 100%.
+    </p>
+    <button type="button" class="gold-btn" data-close="modal-nota">Tutup</button>
+  </div>
+</div>
+
+<!-- MODAL PAPAN RANKING -->
+<div class="modal-backdrop" id="modal-ranking">
+  <div class="modal-card">
+    <h2>🏆 Papan Ranking Pasukan</h2>
+    <table class="rank-table">
+      <thead>
+        <tr>
+          <th>Kedudukan</th>
+          <th>Pasukan</th>
+          <th>Markah Tertinggi</th>
+        </tr>
+      </thead>
+      <tbody id="ranking-tbody"></tbody>
+    </table>
+    <button type="button" class="gold-btn" data-close="modal-ranking">Tutup</button>
+  </div>
+</div>
+
+<!-- MODAL SOALAN KUIZ -->
+<div class="modal-backdrop" id="modal-kuiz">
+  <div class="modal-card">
+    <h2>❓ Soalan Misi Tut</h2>
+    <p id="quiz-question" style="font-weight:900; font-size:15px;"></p>
+    <div class="quiz-options" id="quiz-options"></div>
+    <div id="quiz-feedback"></div>
+    <button type="button" class="gold-btn hidden" id="btn-quiz-continue">Teruskan</button>
+  </div>
+</div>
+
+<!-- MODAL TAMAT -->
+<div class="modal-backdrop" id="modal-tamat">
+  <div class="modal-card">
+    <h2 id="end-title">Tahniah!</h2>
+    <p id="end-msg"></p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <button type="button" class="gold-btn" id="btn-end-ranking">🏆 Papan Ranking</button>
+      <button type="button" class="gold-btn" id="btn-end-menu">Kembali ke Menu Utama</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function startApp() {
+  /* ================= SEMUA PAUTAN GAMBAR ANDA ================= */
+  const IMAGE_ASSETS = {
+    lawnBg:     "https://github.com/sarahiman033-svg/Sarah/blob/main/Gemini_Generated_Image_338adf421c5e2752.jpeg?raw=true",
+    lawnmower:  "https://github.com/sarahiman033-svg/Sarah/blob/main/Gemini_Generated_Image_0f3d5c471ba8f108%20(9).png?raw=true",
+    tunas:      "https://github.com/sarahiman033-svg/Sarah/blob/main/Gemini_Generated_Image_0f3d5c471ba8f108%20(1).png?raw=true",
+    penembak:   "https://github.com/sarahiman033-svg/Sarah/blob/main/Gemini_Generated_Image_0f3d5c471ba8f108%20(8).png?raw=true",
+    meriam:     "https://github.com/sarahiman033-svg/Sarah/blob/main/Gemini_Generated_Image_0f3d5c471ba8f108%20(7).png?raw=true",
+    perisai:    "https://github.com/sarahiman033-svg/Sarah/blob/main/Gemini_Generated_Image_0f3d5c471ba8f108%20(6).png?raw=true",
+    benteng:    "https://github.com/sarahiman033-svg/Sarah/blob/main/Gemini_Generated_Image_0f3d5c471ba8f108%20(5).png?raw=true",
+    ulat:       "https://github.com/sarahiman033-svg/Sarah/blob/main/Gemini_Generated_Image_6f644957d0084418.png?raw=true",
+    kumbang:    "https://github.com/sarahiman033-svg/Sarah/blob/main/Gemini_Generated_Image_5fddc62f6bcd45c9.png?raw=true",
+    bos:        "https://github.com/sarahiman033-svg/Sarah/blob/main/Gemini_Generated_Image_5fddc62f6bcd45c9%20(1).png?raw=true"
+  };
+
+  /* ================= PAPAN RANKING (LOCAL STORAGE) ================= */
+  const RANK_KEY = 'tut_vs_perosak_ranking_v1';
+  let rankingData = {};
+  try {
+    rankingData = JSON.parse(localStorage.getItem(RANK_KEY) || '{}') || {};
+  } catch (e) { rankingData = {}; }
+
+  function saveScoreToRanking(team, score) {
+    if (!team || score <= 0) return;
+    if (!rankingData[team] || score > rankingData[team]) {
+      rankingData[team] = score;
+      try { localStorage.setItem(RANK_KEY, JSON.stringify(rankingData)); } catch (e) {}
+    }
+  }
+
+  function renderRanking() {
+    const tbody = document.getElementById('ranking-tbody');
+    const entries = Object.entries(rankingData).sort((a, b) => b[1] - a[1]);
+    if (entries.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="3">Belum ada markah direkodkan.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = entries.map(([team, score], idx) => `
+      <tr>
+        <td><strong>#${idx + 1}</strong></td>
+        <td>${team}</td>
+        <td><strong>${score}</strong></td>
+      </tr>
+    `).join('');
+  }
+
+  /* ================= BANK SOALAN KUIZ (A, B, C) ================= */
+  const QUIZ_BANK = [
+    {
+      q: "Berapakah nisbah medium tanah loam dan bahan organik yang digunakan untuk membuat bebola tut?",
+      opts: ["A. 1 tanah loam : 1 bahan organik", "B. 2 tanah loam : 1 pasir", "C. 3 tanah loam : 1 baja kimia"],
+      ans: 0
+    },
+    {
+      q: "Berapakah jarak antara dua kelaran yang dibuat pada dahan pokok untuk pembiakan secara tut?",
+      opts: ["A. 0.5–1 cm", "B. 2.5–5 cm", "C. 10–15 cm"],
+      ans: 1
+    },
+    {
+      q: "Di bahagian manakah hormon pengakaran disapu selepas lapisan kambium dikikis?",
+      opts: ["A. Bahagian kelaran atas", "B. Bahagian kelaran bawah", "C. Pada permukaan daun"],
+      ans: 0
+    },
+    {
+      q: "Berapa lamakah tempoh biasa dahan tut mengambil masa untuk mengeluarkan akar?",
+      opts: ["A. 1–2 minggu", "B. 1–3 bulan", "C. 6–12 bulan"],
+      ans: 1
+    },
+    {
+      q: "Manakah antara berikut merupakan kaedah pembiakan secara aseks?",
+      opts: ["A. Biji benih", "B. Pendebungaan", "C. Tut"],
+      ans: 2
+    },
+    {
+      q: "Apakah formula yang betul untuk mengira peratus kejayaan pembiakan secara tut?",
+      opts: ["A. (Berjaya ÷ Jumlah Dibuat) × 100%", "B. (Gagal ÷ Berjaya) × 100%", "C. (Jumlah Dibuat ÷ Berjaya) × 100%"],
+      ans: 0
+    }
+  ];
+
+  /* ================= SISTEM MUZIK & EFEK SUARA SELAMAT ================= */
+  let audioCtx = null;
+  let soundOn = true;
+  let bgmTimer = null;
+  let bgmStep = 0;
+  const BGM_NOTES = [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 440.00, 392.00, 329.63, 392.00, 523.25, 440.00, 392.00, 349.23, 329.63, 293.66];
+
+  function initAudio() {
+    try {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+    } catch (e) {}
+  }
+
+  function playTone(freq, dur, type = 'sine', vol = 0.08, slideTo = null) {
+    try {
+      if (!soundOn || !audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, audioCtx.currentTime + dur);
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    } catch (e) {}
+  }
+
+  const SFX = {
+    click:  () => playTone(520, 0.06, 'triangle', 0.06),
+    plant:  () => playTone(260, 0.09, 'sine', 0.1, 440),
+    shovel: () => playTone(220, 0.12, 'sawtooth', 0.05, 110),
+    sun:    () => { playTone(660, 0.09, 'sine', 0.08); setTimeout(() => playTone(880, 0.14, 'sine', 0.08), 70); },
+    shoot:  () => playTone(380, 0.07, 'square', 0.025, 190),
+    hit:    () => playTone(170, 0.06, 'triangle', 0.05, 90),
+    kill:   () => { playTone(300, 0.08, 'triangle', 0.07); setTimeout(() => playTone(520, 0.12, 'sine', 0.07), 60); },
+    mower:  () => playTone(140, 0.45, 'sawtooth', 0.07, 420),
+    win:    () => [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => setTimeout(() => playTone(n, 0.22, 'triangle', 0.09), i * 130)),
+    lose:   () => [330, 293.66, 261.63, 196].forEach((n, i) => setTimeout(() => playTone(n, 0.28, 'sawtooth', 0.06), i * 160))
+  };
+
+  function startBGM() {
+    stopBGM();
+    if (!soundOn) return;
+    bgmTimer = setInterval(() => {
+      if (!soundOn || !G || G.over || G.paused) return;
+      playTone(BGM_NOTES[bgmStep % BGM_NOTES.length], 0.22, 'sine', 0.028);
+      bgmStep++;
+    }, 380);
+  }
+
+  function stopBGM() {
+    if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+  }
+
+  /* ================= DATA PERMAINAN ================= */
+  const PLANTS = {
+    tunas:    { name: "Tunas",    cost: 50,  hp: 110, type: "sun",   cd: 7.0 },
+    penembak: { name: "Penembak", cost: 100, hp: 120, type: "shoot", cd: 1.7, dmg: 26, proj: "soil" },
+    meriam:   { name: "Meriam",   cost: 150, hp: 130, type: "shoot", cd: 2.0, dmg: 52, proj: "hormone" },
+    perisai:  { name: "Perisai",  cost: 50,  hp: 360, type: "wall" },
+    benteng:  { name: "Benteng",  cost: 50,  hp: 500, type: "wall" }
+  };
+
+  const PESTS = {
+    ulat:    { hp: 110, speed: 0.36, dmg: 20, pts: 50  },
+    kumbang: { hp: 220, speed: 0.45, dmg: 30, pts: 100 },
+    bos:     { hp: 650, speed: 0.22, dmg: 45, pts: 300 }
+  };
+
+  const WAVES = [
+    ["ulat","ulat","kumbang","ulat","kumbang","ulat"],
+    ["ulat","kumbang","ulat","kumbang","bos","ulat","kumbang"]
+  ];
+
+  const ROWS = 5, COLS = 9;
+  let pasukanAktif = "🌳 Kump. 1";
+  let G = null, rafId = null, lastTs = 0;
+  let quizIdx = 0;
+
+  /* ================= FUNGSI SOALAN KUIZ ================= */
+  function bukaSoalanKuiz(fromGame) {
+    if (fromGame && G) G.paused = true;
+    const item = QUIZ_BANK[quizIdx % QUIZ_BANK.length];
+    quizIdx++;
+
+    const qEl = document.getElementById('quiz-question');
+    const optsEl = document.getElementById('quiz-options');
+    const fbEl = document.getElementById('quiz-feedback');
+    const contBtn = document.getElementById('btn-quiz-continue');
+
+    qEl.textContent = item.q;
+    fbEl.textContent = '';
+    fbEl.style.color = '#2E1C0E';
+    contBtn.classList.add('hidden');
+    optsEl.innerHTML = '';
+
+    let answered = false;
+    item.opts.forEach((optText, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-opt-btn';
+      btn.textContent = optText;
+      btn.addEventListener('click', () => {
+        if (answered) return;
+        answered = true;
+        initAudio();
+        if (i === item.ans) {
+          btn.classList.add('correct');
+          fbEl.style.color = '#1B5E20';
+          if (fromGame && G) {
+            G.sun += 50;
+            G.score += 100;
+            syncHUD();
+            fbEl.textContent = '✅ Betul! +50 Matahari & +100 Markah.';
+          } else {
+            fbEl.textContent = '✅ Betul! Tahniah.';
+          }
+          SFX.sun();
+        } else {
+          btn.classList.add('wrong');
+          optsEl.children[item.ans].classList.add('correct');
+          fbEl.style.color = '#B71C1C';
+          fbEl.textContent = `❌ Kurang tepat. Jawapan: ${item.opts[item.ans]}`;
+          SFX.hit();
+        }
+        contBtn.classList.remove('hidden');
+      });
+      optsEl.appendChild(btn);
+    });
+
+    document.getElementById('modal-kuiz').classList.add('open');
+  }
+
+  document.getElementById('btn-quiz-continue').addEventListener('click', () => {
+    tutupModal('modal-kuiz');
+    if (G && !G.over) {
+      G.paused = false;
+      lastTs = performance.now();
+    }
+  });
+
+  /* ================= DELEGASI KLIK MENU UTAMA ================= */
+  const startScreen = document.getElementById('start-screen');
+  if (startScreen) {
+    startScreen.addEventListener('click', (e) => {
+      const teamBtn = e.target.closest('.team-btn');
+      if (teamBtn) {
+        initAudio(); SFX.click();
+        pasukanAktif = teamBtn.dataset.team;
+        document.querySelectorAll('.team-btn').forEach(b => b.classList.remove('active'));
+        teamBtn.classList.add('active');
+        return;
+      }
+
+      const modeBtn = e.target.closest('.mode-btn');
+      if (modeBtn) {
+        mulaPermainan(modeBtn.dataset.mode);
+        return;
+      }
+
+      if (e.target.closest('#btn-open-panduan')) {
+        bukaModal('modal-panduan');
+        return;
+      }
+
+      if (e.target.closest('#btn-open-nota')) {
+        bukaModal('modal-nota');
+        return;
+      }
+    });
+  }
+
+  document.getElementById('btn-open-ranking').addEventListener('click', () => {
+    if (G) saveScoreToRanking(pasukanAktif, G.score);
+    renderRanking();
+    bukaModal('modal-ranking');
+  });
+  document.getElementById('btn-end-ranking').addEventListener('click', () => {
+    renderRanking();
+    bukaModal('modal-ranking');
+  });
+  document.getElementById('btn-back-menu').addEventListener('click', kembaliMenu);
+  document.getElementById('btn-end-menu').addEventListener('click', kembaliMenu);
+  document.getElementById('shovel-btn').addEventListener('click', () => {
+    initAudio(); SFX.click();
+    if (!G) return;
+    G.shovel = !G.shovel; G.selected = null; syncHUD();
+  });
+  document.getElementById('sound-btn').addEventListener('click', () => {
+    initAudio();
+    soundOn = !soundOn;
+    document.getElementById('sound-btn').textContent = soundOn ? '🔊 Bunyi' : '🔇 Bisu';
+    if (soundOn && G && !G.over) startBGM(); else stopBGM();
+  });
+
+  document.querySelectorAll('[data-close]').forEach(btn => {
+    btn.addEventListener('click', () => tutupModal(btn.dataset.close));
+  });
+
+  function bukaModal(id) { initAudio(); SFX.click(); document.getElementById(id).classList.add('open'); }
+  function tutupModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  function kembaliMenu() {
+    if (G) saveScoreToRanking(pasukanAktif, G.score);
+    if (rafId) cancelAnimationFrame(rafId);
+    stopBGM();
+    tutupModal('modal-tamat');
+    tutupModal('modal-kuiz');
+    tutupModal('modal-ranking');
+    document.getElementById('game-screen').classList.add('hidden');
+    document.getElementById('start-screen').classList.remove('hidden');
+  }
+
+  function mulaPermainan(mod) {
+    initAudio(); SFX.click();
+    if (mod === 'kuiz') {
+      bukaSoalanKuiz(false);
+      return;
+    }
+    document.getElementById('start-screen').classList.add('hidden');
+    document.getElementById('game-screen').classList.remove('hidden');
+    document.getElementById('team-label').textContent = pasukanAktif;
+
+    const isEasy = (mod === 'santai');
+    const speedMult = isEasy ? 0.45 : 1.0;
+
+    G = {
+      sun: 225, score: 0, wave: 0, spawnIdx: 0,
+      spawnTimer: isEasy ? 3.2 : 2.0,
+      skySunTimer: 5.0,
+      quizTimer: 20.0,
+      selected: "penembak", shovel: false, over: false, paused: false,
+      speedMult, isEasy,
+      plants: {}, pests: [], projs: [], mowerUsed: Array(ROWS).fill(false)
+    };
+
+    document.querySelectorAll('.sun-orb').forEach(o => o.remove());
+    buildHUD();
+    buildBoard();
+    syncHUD();
+    startBGM();
+
+    lastTs = performance.now();
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function buildHUD() {
+    const bar = document.getElementById('cards-bar');
+    bar.innerHTML = Object.keys(PLANTS).map(k => `
+      <div class="card" data-k="${k}">
+        <img src="${IMAGE_ASSETS[k]}" alt="${PLANTS[k].name}">
+        <span class="c-name">${PLANTS[k].name}</span>
+        <span class="c-cost">☀ ${PLANTS[k].cost}</span>
+      </div>
+    `).join('');
+    bar.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', () => {
+        initAudio(); SFX.click();
+        if (!G) return;
+        G.shovel = false;
+        G.selected = (G.selected === card.dataset.k) ? null : card.dataset.k;
+        syncHUD();
+      });
+    });
+  }
+
+  function syncHUD() {
+    if (!G) return;
+    document.getElementById('sun-val').textContent = G.sun;
+    document.getElementById('score-val').textContent = G.score;
+    document.getElementById('wave-label').textContent = `GELOMBANG ${G.wave + 1}/${WAVES.length}`;
+    document.querySelectorAll('.card').forEach(el => {
+      const k = el.dataset.k;
+      el.classList.toggle('active', G.selected === k);
+      el.classList.toggle('locked', G.sun < PLANTS[k].cost);
+    });
+    document.getElementById('shovel-btn').classList.toggle('active', G.shovel);
+  }
+
+  function buildBoard() {
+    const ml = document.getElementById('mower-lane');
+    ml.innerHTML = Array.from({length: ROWS}, (_, r) => `
+      <div class="mower-slot">
+        <img class="mower-img" id="mower-${r}" src="${IMAGE_ASSETS.lawnmower}" alt="Alat Cantas">
+      </div>
+    `).join('');
+
+    const grid = document.getElementById('lawn-grid');
+    grid.innerHTML = '';
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const cell = document.createElement('div');
+        cell.className = 'grid-cell';
+        cell.dataset.r = r; cell.dataset.c = c;
+        cell.style.zIndex = 10 + r;
+        cell.addEventListener('click', () => onCellClick(r, c, cell));
+        grid.appendChild(cell);
+      }
+    }
+    document.getElementById('entities-layer').innerHTML = '';
+  }
+
+  function onCellClick(r, c, cell) {
+    initAudio();
+    if (!G || G.over || G.paused) return;
+    const key = `${r},${c}`;
+    const existing = G.plants[key];
+
+    if (G.shovel) {
+      if (existing) { existing.el.remove(); delete G.plants[key]; SFX.shovel(); }
+      G.shovel = false; syncHUD(); return;
+    }
+    if (!G.selected || existing) return;
+    const def = PLANTS[G.selected];
+    if (G.sun < def.cost) return;
+
+    G.sun -= def.cost;
+    const el = document.createElement('div');
+    el.className = 'plant-entity';
+    el.innerHTML = `<img src="${IMAGE_ASSETS[G.selected]}" alt="${def.name}">`;
+    cell.appendChild(el);
+    G.plants[key] = { k: G.selected, r, c, hp: def.hp, cd: def.type === 'sun' ? 3.5 : 0.8, el };
+    SFX.plant();
+    syncHUD();
+  }
+
+  function spawnSun(xPct, yPct) {
+    const orb = document.createElement('div');
+    orb.className = 'sun-orb';
+    orb.textContent = '☀️';
+    orb.style.left = xPct + '%';
+    orb.style.top = yPct + '%';
+    orb.addEventListener('click', () => { initAudio(); SFX.sun(); G.sun += 25; syncHUD(); orb.remove(); });
+    document.getElementById('game-screen').appendChild(orb);
+    setTimeout(() => { if (orb.parentNode) orb.remove(); }, 8500);
+  }
+
+  function spawnPest(type) {
+    const def = PESTS[type];
+    const r = (type === 'bos') ? 2 : Math.floor(Math.random() * ROWS);
+    const el = document.createElement('div');
+    el.className = 'pest-entity';
+    const wPct = (type === 'bos' ? 13.5 : 10.6);
+    const hPct = (type === 'bos' ? 23.5 : 19.2);
+    el.style.width = wPct + '%';
+    el.style.height = hPct + '%';
+    el.style.zIndex = 20 + r;
+    el.innerHTML = `<div class="hp-bar"><div class="hp-fill"></div></div><img src="${IMAGE_ASSETS[type]}" alt="${type}">`;
+    document.getElementById('entities-layer').appendChild(el);
+
+    const p = {
+      type, r, x: COLS - 0.15, hp: def.hp, maxHp: def.hp,
+      speed: def.speed * G.speedMult, dmg: def.dmg, pts: def.pts,
+      wPct, hPct, el
+    };
+    updatePestDOM(p);
+    G.pests.push(p);
+  }
+
+  function updatePestDOM(p) {
+    const cellHeight = 100 / ROWS;
+    const centerLeft = ((p.x / COLS) * 100) - (p.wPct / 2);
+    const bottomAlignedTop = ((p.r + 1) * cellHeight) - p.hPct - 0.8;
+    p.el.style.left = centerLeft + '%';
+    p.el.style.top = bottomAlignedTop + '%';
+    p.el.querySelector('.hp-fill').style.width = Math.max(0, (p.hp / p.maxHp) * 100) + '%';
+  }
+
+  function activateMower(r) {
+    if (G.mowerUsed[r]) return;
+    G.mowerUsed[r] = true;
+    SFX.mower();
+    const m = document.getElementById(`mower-${r}`);
+    if (m) m.style.left = '820%';
+    G.pests.forEach(p => { if (p.r === r) { p.hp = 0; G.score += p.pts; } });
+    syncHUD();
+  }
+
+  function endGame(win) {
+    G.over = true;
+    saveScoreToRanking(pasukanAktif, G.score);
+    stopBGM();
+    cancelAnimationFrame(rafId);
+    if (win) SFX.win(); else SFX.lose();
+    document.getElementById('end-title').textContent = win ? '🎉 Tahniah! Pokok Induk Selamat!' : '😢 Pokok Induk Diserang!';
+    document.getElementById('end-msg').textContent = `Markah akhir ${pasukanAktif}: ${G.score} mata.`;
+    bukaModal('modal-tamat');
+  }
+
+  function loop(ts) {
+    if (!G || G.over) return;
+    if (G.paused) {
+      lastTs = ts;
+      rafId = requestAnimationFrame(loop);
+      return;
+    }
+
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+
+    // Munculkan soalan kuiz setiap 20 saat
+    G.quizTimer -= dt;
+    if (G.quizTimer <= 0) {
+      G.quizTimer = 20.0;
+      bukaSoalanKuiz(true);
+      rafId = requestAnimationFrame(loop);
+      return;
+    }
+
+    G.skySunTimer -= dt;
+    if (G.skySunTimer <= 0) {
+      G.skySunTimer = 8.0;
+      spawnSun(40 + Math.random() * 48, 26 + Math.random() * 55);
+    }
+
+    const curWave = WAVES[G.wave];
+    if (G.spawnIdx < curWave.length) {
+      G.spawnTimer -= dt;
+      if (G.spawnTimer <= 0) {
+        spawnPest(curWave[G.spawnIdx++]);
+        G.spawnTimer = G.isEasy ? (G.wave === 0 ? 5.8 : 4.6) : (G.wave === 0 ? 4.0 : 3.0);
+      }
+    } else if (G.pests.length === 0) {
+      if (G.wave + 1 < WAVES.length) {
+        G.wave++; G.spawnIdx = 0; G.spawnTimer = G.isEasy ? 4.5 : 3.0; syncHUD();
+      } else {
+        endGame(true); return;
+      }
+    }
+
+    Object.values(G.plants).forEach(pl => {
+      const def = PLANTS[pl.k];
+      if (def.type === 'sun') {
+        pl.cd -= dt;
+        if (pl.cd <= 0) {
+          pl.cd = def.cd;
+          spawnSun(36.2 + ((pl.c + 0.5) / COLS) * 59.5, 23.0 + ((pl.r + 0.5) / ROWS) * 69.5);
+        }
+      } else if (def.type === 'shoot') {
+        pl.cd -= dt;
+        if (pl.cd <= 0 && G.pests.some(p => p.r === pl.r && p.x > pl.c + 0.2)) {
+          pl.cd = def.cd;
+          SFX.shoot();
+          const el = document.createElement('div');
+          el.className = 'proj ' + def.proj;
+          document.getElementById('entities-layer').appendChild(el);
+          G.projs.push({ r: pl.r, x: pl.c + 0.72, speed: 5.0, dmg: def.dmg, el });
+        }
+      }
+    });
+
+    G.projs.forEach(pr => {
+      pr.x += pr.speed * dt;
+      pr.el.style.left = ((pr.x / COLS) * 100) + '%';
+      pr.el.style.top = (((pr.r + 0.5) / ROWS) * 100) + '%';
+      const hit = G.pests.find(p => p.r === pr.r && Math.abs(p.x - pr.x) < 0.45);
+      if (hit) {
+        hit.hp -= pr.dmg;
+        SFX.hit();
+        hit.el.classList.add('hit');
+        setTimeout(() => hit.el.classList.remove('hit'), 110);
+        pr.dead = true;
+      } else if (pr.x > COLS + 0.5) pr.dead = true;
+    });
+    G.projs = G.projs.filter(pr => { if (pr.dead) pr.el.remove(); return !pr.dead; });
+
+    G.pests.forEach(p => {
+      if (p.hp <= 0) { p.dead = true; G.score += p.pts; SFX.kill(); syncHUD(); return; }
+      const cCheck = Math.floor(p.x - 0.15);
+      const target = (cCheck >= 0 && cCheck < COLS) ? G.plants[`${p.r},${cCheck}`] : null;
+      if (target && Math.abs(p.x - (cCheck + 0.6)) < 0.45) {
+        target.hp -= p.dmg * dt;
+        if (target.hp <= 0) { target.el.remove(); delete G.plants[`${p.r},${cCheck}`]; }
+      } else {
+        p.x -= p.speed * dt;
+      }
+      if (p.x < 0.12) {
+        if (!G.mowerUsed[p.r]) activateMower(p.r);
+        else { endGame(false); return; }
+      }
+      updatePestDOM(p);
+    });
+    G.pests = G.pests.filter(p => { if (p.dead) p.el.remove(); return !p.dead; });
+
+    rafId = requestAnimationFrame(loop);
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', startApp);
+} else {
+  startApp();
+}
+</script>
+</body>
+</html>
